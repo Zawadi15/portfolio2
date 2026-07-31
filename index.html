@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zawadi Kayoka — Manager, Technical Operations | Payments &amp; KYC</title>
+
+<!-- ============================================================
+     zawadikayoka.online — single-file site, no build step.
+     Optional additions: a GitHub link in the contact block,
+     and an og:image (1200x630) for richer link previews.
+     ============================================================ -->
+<meta name="description" content="Zawadi Kayoka — Manager, Technical Operations at iZyane InovSolutions &amp; Payments and VP at Lotus Technologies. POS, terminal operations, KYC onboarding and delivery documentation. Lusaka, Zambia.">
+<meta name="author" content="Zawadi Kayoka">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Zawadi Kayoka — Payments &amp; KYC Delivery">
+<meta property="og:description" content="POS, terminal operations, KYC onboarding and the documentation that keeps them running. Lusaka, Zambia.">
+<meta property="og:url" content="https://zawadikayoka.online">
+<link rel="canonical" href="https://zawadikayoka.online">
+<meta name="theme-color" content="#0D2726">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230D2726'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='16' font-weight='700' fill='%23C2703C' text-anchor='middle'%3EZK%3C/text%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+/* ── tokens ─────────────────────────────────────────────── */
+:root{
+  --ink:#0D2726;          /* deep petrol ground */
+  --ink-2:#123433;        /* raised panel */
+  --ink-3:#1B4544;        /* hairline / border */
+  --copper:#C2703C;       /* accent: Zambian copper */
+  --patina:#8FC7B7;       /* accent 2: oxidised copper */
+  --paper:#F2EDE4;        /* receipt stock */
+  --text:#E4EDEA;
+  --muted:#93AFAB;
+
+  --display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --body:"Instrument Sans",system-ui,-apple-system,Segoe UI,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+
+  --pad:clamp(20px,5vw,64px);
+  --maxw:1140px;
+  --gap:clamp(28px,4vw,56px);
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--ink);color:var(--text);
+  font-family:var(--body);font-size:17px;line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(120% 70% at 78% -10%,rgba(194,112,60,.14),transparent 60%);
+  background-repeat:no-repeat;
+}
+img{max-width:100%;display:block}
+a{color:inherit}
+::selection{background:var(--copper);color:#fff}
+:focus-visible{outline:2px solid var(--patina);outline-offset:3px;border-radius:3px}
+
+.wrap{max-width:var(--maxw);margin:0 auto;padding-inline:var(--pad)}
+
+/* ── shared type ────────────────────────────────────────── */
+.eyebrow{
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--patina);margin:0 0 18px;
+  display:flex;align-items:center;gap:12px;
+}
+.eyebrow::after{content:"";height:1px;flex:1;background:var(--ink-3);max-width:180px}
+h2{
+  font-family:var(--display);font-weight:600;line-height:1.06;
+  font-size:clamp(28px,4.4vw,44px);letter-spacing:-.02em;margin:0 0 14px;
+}
+h3{font-family:var(--display);font-weight:600;font-size:20px;line-height:1.25;margin:0 0 8px;letter-spacing:-.01em}
+p{margin:0 0 16px}
+.lead{color:var(--muted);max-width:62ch}
+
+/* ── nav ────────────────────────────────────────────────── */
+.nav{
+  position:sticky;top:0;z-index:50;
+  background:rgba(13,39,38,.82);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--ink-3);
+}
+.nav-in{display:flex;align-items:center;gap:20px;height:62px}
+.mark{font-family:var(--mono);font-weight:600;font-size:13.5px;letter-spacing:.1em;text-decoration:none;white-space:nowrap}
+.mark span{color:var(--copper)}
+.nav-links{margin-left:auto;display:flex;gap:22px}
+.nav-links a{
+  font-family:var(--mono);font-size:12.5px;letter-spacing:.05em;
+  color:var(--muted);text-decoration:none;transition:color .2s;
+}
+.nav-links a:hover{color:var(--text)}
+@media(max-width:720px){.nav-links a:not(.nav-cta){display:none}}
+.nav-cta{color:var(--copper)!important}
+
+/* ── hero ───────────────────────────────────────────────── */
+.hero{padding:clamp(56px,9vw,104px) 0 clamp(48px,7vw,88px)}
+.hero-grid{display:grid;grid-template-columns:1.35fr .95fr;gap:var(--gap);align-items:start}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}}
+
+.hero h1{
+  font-family:var(--display);font-weight:600;
+  font-size:clamp(40px,7.2vw,74px);line-height:1.02;letter-spacing:-.035em;
+  margin:0 0 22px;text-wrap:balance;
+}
+.hero h1 em{font-style:normal;color:var(--copper)}
+.hero-sub{font-size:clamp(17px,1.5vw,19.5px);color:var(--muted);max-width:54ch;margin-bottom:30px}
+.hero-sub strong{color:var(--text);font-weight:500}
+
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:34px}
+.btn{
+  font-family:var(--mono);font-size:13px;letter-spacing:.04em;
+  text-decoration:none;padding:13px 22px;border-radius:2px;
+  border:1px solid var(--copper);background:var(--copper);color:#1A0E06;font-weight:600;
+  transition:transform .18s,background .18s,color .18s;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn-ghost{background:transparent;border-color:var(--ink-3);color:var(--text);font-weight:500}
+.btn-ghost:hover{border-color:var(--patina);color:var(--patina)}
+
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px 28px;font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.03em}
+.hero-meta b{color:var(--patina);font-weight:500}
+
+/* ── signature: the authorisation receipt ───────────────── */
+.receipt-shell{filter:drop-shadow(0 22px 40px rgba(0,0,0,.42))}
+.receipt{
+  background:var(--paper);color:#22201C;
+  font-family:var(--mono);font-size:12.5px;line-height:1.55;
+  padding:26px 24px 20px;position:relative;
+}
+.receipt::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,.035) 0 1px,transparent 1px 3px);
+  mix-blend-mode:multiply;
+}
+.tear{
+  height:9px;background:var(--paper);
+  -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/11px 100%;
+  mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/11px 100%;
+}
+.tear-top{transform:rotate(180deg)}
+.r-head{text-align:center;letter-spacing:.14em;font-weight:600;font-size:11.5px}
+.r-head small{display:block;letter-spacing:.08em;font-weight:400;color:#6C665C;margin-top:4px}
+.r-rule{border:0;border-top:1px dashed #B9B1A3;margin:14px 0}
+.r-row{display:flex;gap:10px;justify-content:space-between;align-items:baseline}
+.r-row dt{color:#6C665C;letter-spacing:.05em;flex:0 0 78px;font-size:11.5px}
+.r-row dd{margin:0;text-align:right;font-weight:500}
+dl{margin:0;display:grid;gap:7px}
+.r-total{display:flex;justify-content:space-between;align-items:center;font-weight:600;letter-spacing:.05em}
+.r-stamp{
+  margin-top:14px;text-align:center;border:1.5px solid var(--copper);color:#8C4A20;
+  padding:7px;letter-spacing:.22em;font-weight:600;font-size:12px;
+}
+.r-foot{text-align:center;color:#8A8377;font-size:10.5px;letter-spacing:.1em;margin-top:14px}
+
+/* ── section frame ──────────────────────────────────────── */
+.sec{padding:clamp(52px,7vw,92px) 0;border-top:1px solid var(--ink-3)}
+.sec-head{max-width:60ch;margin-bottom:clamp(30px,4vw,46px)}
+
+/* ── capability cards ───────────────────────────────────── */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:1px;background:var(--ink-3)}
+.card{background:var(--ink);padding:28px 26px 30px;transition:background .25s}
+.card:hover{background:var(--ink-2)}
+.card-tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;color:var(--copper);text-transform:uppercase;margin-bottom:16px}
+.card p{font-size:15.5px;color:var(--muted);margin:0}
+
+/* ── work ───────────────────────────────────────────────── */
+.work{display:grid;gap:1px;background:var(--ink-3)}
+.job{
+  background:var(--ink);padding:30px clamp(20px,3vw,34px);
+  display:grid;grid-template-columns:210px 1fr;gap:clamp(18px,3vw,40px);
+}
+@media(max-width:820px){.job{grid-template-columns:1fr;gap:14px}}
+.job:hover{background:var(--ink-2)}
+.job-side{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;color:var(--muted);line-height:1.9}
+.job-side b{display:block;color:var(--patina);font-weight:500;letter-spacing:.14em;text-transform:uppercase;font-size:10.5px;margin-bottom:6px}
+.job-body p{font-size:15.5px;color:var(--muted);margin:0 0 12px;max-width:66ch}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.chip{
+  font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:var(--patina);
+  border:1px solid var(--ink-3);padding:4px 9px;border-radius:2px;
+}
+
+/* ── process (a real sequence, so it is numbered) ───────── */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:26px}
+.step{border-top:2px solid var(--copper);padding-top:16px}
+.step-n{font-family:var(--mono);font-size:11.5px;color:var(--copper);letter-spacing:.14em;margin-bottom:8px}
+.step h3{font-size:17px;margin-bottom:6px}
+.step p{font-size:14.5px;color:var(--muted);margin:0}
+
+/* ── toolkit ────────────────────────────────────────────── */
+.kit{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:30px}
+.kit h3{font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--patina);margin-bottom:14px;font-weight:500}
+.kit ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.kit li{font-size:15px;color:var(--muted);padding-left:16px;position:relative}
+.kit li::before{content:"—";position:absolute;left:0;color:var(--ink-3)}
+
+/* ── contact ────────────────────────────────────────────── */
+.contact{display:grid;grid-template-columns:1fr auto;gap:var(--gap);align-items:end}
+@media(max-width:820px){.contact{grid-template-columns:1fr;align-items:start}}
+.mailto{
+  font-family:var(--display);font-weight:600;letter-spacing:-.02em;
+  font-size:clamp(24px,3.6vw,38px);color:var(--copper);text-decoration:none;
+  border-bottom:1px solid transparent;transition:border-color .2s;
+}
+.mailto:hover{border-color:var(--copper)}
+.links{display:grid;gap:10px;font-family:var(--mono);font-size:13px}
+.links a{color:var(--muted);text-decoration:none;transition:color .2s}
+.links a:hover{color:var(--text)}
+.links a::after{content:" ↗";color:var(--ink-3)}
+
+footer{border-top:1px solid var(--ink-3);padding:26px 0 34px}
+.foot-in{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;font-family:var(--mono);font-size:11.5px;color:var(--muted);letter-spacing:.05em}
+
+/* ── motion ─────────────────────────────────────────────── */
+.rise{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.rise.in{opacity:1;transform:none}
+.hero .rise{transition-delay:var(--d,0ms)}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .rise{opacity:1;transform:none;transition:none}
+  .btn:hover{transform:none}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap nav-in">
+    <a class="mark" href="#top">ZAWADI&nbsp;KAYOKA<span>.</span></a>
+    <div class="nav-links">
+      <a href="#focus">Focus</a>
+      <a href="#work">Work</a>
+      <a href="#approach">Approach</a>
+      <a href="#toolkit">Toolkit</a>
+      <a class="nav-cta" href="#contact">Get in touch</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow rise" style="--d:0ms">Lusaka, Zambia · Payments &amp; onboarding systems</p>
+      <h1 class="rise" style="--d:80ms">I get payment systems <em>live</em> — and keep them explainable.</h1>
+      <p class="hero-sub rise" style="--d:160ms">
+        <strong>Manager, Technical Operations</strong> at iZyane InovSolutions &amp; Payments and
+        <strong>Vice President</strong> at Lotus Technologies. I scope POS and KYC platforms for banks,
+        test them until they hold, and write the specs, runbooks and guides the people on the
+        other side actually use.
+      </p>
+      <div class="cta-row rise" style="--d:240ms">
+        <a class="btn" href="#contact">Start a conversation</a>
+        <a class="btn btn-ghost" href="#work">See selected work</a>
+      </div>
+      <div class="hero-meta rise" style="--d:300ms">
+        <span><b>Sectors</b> Banking · Fintech · Public sector</span>
+        <span><b>Working with</b> Banks across Zambia &amp; the region</span>
+      </div>
+    </div>
+
+    <!-- signature element -->
+    <div class="receipt-shell rise" style="--d:380ms" aria-label="Profile summary, styled as a point-of-sale receipt">
+      <div class="tear tear-top" aria-hidden="true"></div>
+      <div class="receipt">
+        <p class="r-head">PROFILE AUTHORISATION<small>iZyane InovSolutions &amp; Payments · ZM</small></p>
+        <hr class="r-rule">
+        <dl>
+          <div class="r-row"><dt>NAME</dt><dd>Zawadi Kayoka</dd></div>
+          <div class="r-row"><dt>ROLE</dt><dd>Manager, Technical Ops<br>iZyane InovSolutions</dd></div>
+          <div class="r-row"><dt>ALSO</dt><dd>Vice President<br>Lotus Technologies</dd></div>
+          <div class="r-row"><dt>DOMAIN</dt><dd>Payments · KYC · Merchant services</dd></div>
+          <div class="r-row"><dt>STANDARDS</dt><dd>EMV L3 · Visa F360</dd></div>
+          <div class="r-row"><dt>OUTPUTS</dt><dd>Specs, runbooks,<br>test suites, proposals</dd></div>
+        </dl>
+        <hr class="r-rule">
+        <div class="r-total"><span>AVAILABILITY</span><span>OPEN</span></div>
+        <p class="r-stamp">APPROVED</p>
+        <p class="r-foot">RETAIN THIS COPY · SCROLL FOR DETAIL</p>
+      </div>
+      <div class="tear" aria-hidden="true"></div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section class="sec" id="focus">
+  <div class="wrap">
+    <div class="sec-head rise">
+      <p class="eyebrow">What I do</p>
+      <h2>Four things banks keep asking me for</h2>
+      <p class="lead">Most of my work sits in the gap between a signed proposal and a system
+        that people can actually run without calling the vendor every morning.</p>
+    </div>
+    <div class="cards rise">
+      <div class="card">
+        <p class="card-tag">Payments &amp; terminals</p>
+        <h3>POS and merchant operations</h3>
+        <p>Terminal deployment and management, merchant onboarding, field operations,
+          settlement and reconciliation, and the unglamorous diagnostic work when a
+          card declines and nobody knows why.</p>
+      </div>
+      <div class="card">
+        <p class="card-tag">Compliance systems</p>
+        <h3>KYC and account opening</h3>
+        <p>Requirements for customer onboarding platforms: user roles and permissions,
+          CDD risk-rating logic, remediation flows, and retail account opening journeys
+          that survive a compliance review.</p>
+      </div>
+      <div class="card">
+        <p class="card-tag">Quality</p>
+        <h3>Test design and documentation</h3>
+        <p>End-to-end test scripts written module by module, user guides with real
+          screenshots, environment runbooks, change requests and functional design specs
+          — produced through an automated build pipeline, not hand-formatted.</p>
+      </div>
+      <div class="card">
+        <p class="card-tag">Commercial</p>
+        <h3>Proposals and delivery</h3>
+        <p>Bid and proposal writing with costed scope, SLA commitments and sprint plans,
+          then staying on as the person who tracks the tasks and keeps the client
+          informed until handover.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="work">
+  <div class="wrap">
+    <div class="sec-head rise">
+      <p class="eyebrow">Selected work</p>
+      <h2>Recent engagements</h2>
+      <p class="lead">A sample of delivery work for banks and platform clients.
+        Details are kept at the level that can be discussed publicly.</p>
+    </div>
+
+    <div class="work rise">
+      <article class="job">
+        <div class="job-side">
+          <b>KYC platform</b>
+          Commercial bank, Zambia<br>Documentation &amp; QA lead
+        </div>
+        <div class="job-body">
+          <h3>Account opening and KYC system</h3>
+          <p>Owned the documentation and test estate for a bank-wide KYC and account
+            opening platform: a 50-page illustrated user guide, a user-roles and
+            creation-requirements matrix, an environment setup runbook covering both
+            on-premise GPU and cloud AI deployment, and a delivery tracker across the
+            backend, frontend and mobile team.</p>
+          <div class="chips"><span class="chip">119 test cases · 16 modules</span><span class="chip">User guide</span><span class="chip">Environment runbook</span><span class="chip">Roles matrix</span></div>
+        </div>
+      </article>
+
+      <article class="job">
+        <div class="job-side">
+          <b>Merchant services</b>
+          Commercial bank, Zambia<br>Proposal &amp; solution design
+        </div>
+        <div class="job-body">
+          <h3>POS field operations proposal</h3>
+          <p>Authored a five-pillar proposal for outsourced POS field operations and
+            merchant services — merchant location capture, KYC remediation, retail
+            account onboarding and remote terminal monitoring — with SLA commitments and
+            a sprint-based delivery plan. Supported it with a client demo deck and the
+            scope for a field-agent mobile app handling verification and terminal dispatch.</p>
+          <div class="chips"><span class="chip">SLA design</span><span class="chip">8-sprint plan</span><span class="chip">Demo deck</span><span class="chip">Mobile app scope</span></div>
+        </div>
+      </article>
+
+      <article class="job">
+        <div class="job-side">
+          <b>POS application</b>
+          Commercial bank, Zambia<br>Change requests &amp; diagnostics
+        </div>
+        <div class="job-body">
+          <h3>Terminal app changes and root-cause analysis</h3>
+          <p>Produced the change request and functional design spec for a POS
+            application — failed-transaction re-check and admin-controlled service
+            visibility. Separately traced two live production faults to their real
+            causes: card payments failing because backend location validation rejected
+            the operator login before EMV was ever invoked, and a revenue file gap caused
+            by batch settlement never being run.</p>
+          <div class="chips"><span class="chip">Functional design spec</span><span class="chip">EMV troubleshooting</span><span class="chip">Settlement &amp; reconciliation</span></div>
+        </div>
+      </article>
+
+      <article class="job">
+        <div class="job-side">
+          <b>Certification</b>
+          Commercial bank, Zambia<br>Procurement documentation
+        </div>
+        <div class="job-body">
+          <h3>Visa L3 certification readiness</h3>
+          <p>Prepared the RFQ for Visa L3 certification of a terminal fleet, including
+            the prerequisite that the bank's test tooling be brought current before
+            formal testing could begin — flagged early enough to protect the timeline.</p>
+          <div class="chips"><span class="chip">RFQ</span><span class="chip">Visa F360</span><span class="chip">Vendor coordination</span></div>
+        </div>
+      </article>
+
+      <article class="job">
+        <div class="job-side">
+          <b>Internal tooling</b>
+          iZyane<br>Built and maintained
+        </div>
+        <div class="job-body">
+          <h3>A document pipeline instead of a template folder</h3>
+          <p>Client documents are generated, not typed: a Node.js build produces the
+            Word file, a Python step patches the markup for schema compliance and
+            heading structure, LibreOffice renders the PDF headless, and the output is
+            validated page by page before it goes out. Branding, numbering and figure
+            references stay consistent across every deliverable.</p>
+          <div class="chips"><span class="chip">Node.js</span><span class="chip">Python · OOXML</span><span class="chip">LibreOffice headless</span><span class="chip">Automated QA</span></div>
+        </div>
+      </article>
+
+      <article class="job">
+        <div class="job-side">
+          <b>Platform QA</b>
+          Travel booking client<br>Test authoring
+        </div>
+        <div class="job-body">
+          <h3>Manual test suite for a bus booking platform</h3>
+          <p>Wrote a 77-case manual test suite covering search, seat selection, payment
+            and ticketing paths, structured so a non-technical tester could run it
+            end to end and report against it.</p>
+          <div class="chips"><span class="chip">77 test cases</span><span class="chip">Payment flows</span><span class="chip">UAT support</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="approach">
+  <div class="wrap">
+    <div class="sec-head rise">
+      <p class="eyebrow">How the work runs</p>
+      <h2>Proposal to handover, in order</h2>
+      <p class="lead">This is a sequence, and the order matters — most projects that go
+        sideways skipped step four or five.</p>
+    </div>
+    <div class="steps rise">
+      <div class="step"><p class="step-n">01</p><h3>Scope</h3><p>Understand the operation, not just the request. Cost it honestly and write down what is out of scope.</p></div>
+      <div class="step"><p class="step-n">02</p><h3>Specify</h3><p>Functional design and change requests, agreed in writing before anyone builds against a guess.</p></div>
+      <div class="step"><p class="step-n">03</p><h3>Build</h3><p>Coordinate backend, frontend and mobile work against a tracked plan with named owners and dates.</p></div>
+      <div class="step"><p class="step-n">04</p><h3>Test</h3><p>Case-by-case scripts per module, run properly, with failures logged and closed rather than noted.</p></div>
+      <div class="step"><p class="step-n">05</p><h3>Document</h3><p>User guides, runbooks and role matrices — so the system can be operated without me in the room.</p></div>
+      <div class="step"><p class="step-n">06</p><h3>Hand over</h3><p>Train the users, agree support terms, and stay reachable while the first live cycles settle.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="toolkit">
+  <div class="wrap">
+    <div class="sec-head rise">
+      <p class="eyebrow">Toolkit</p>
+      <h2>What I work with</h2>
+    </div>
+    <div class="kit rise">
+      <div>
+        <h3>Payments</h3>
+        <ul>
+          <li>POS terminal deployment &amp; management</li>
+          <li>EMV troubleshooting, Visa L3 / F360 certification</li>
+          <li>Merchant onboarding &amp; field operations</li>
+          <li>Settlement, batch upload &amp; reconciliation</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Onboarding &amp; compliance</h3>
+        <ul>
+          <li>KYC and account opening workflows</li>
+          <li>CDD risk-rating logic and thresholds</li>
+          <li>Role-based access &amp; approval design</li>
+          <li>Remediation and retail onboarding journeys</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Delivery &amp; documentation</h3>
+        <ul>
+          <li>Proposals, RFQs, SLAs, sprint planning</li>
+          <li>Functional design specs &amp; change requests</li>
+          <li>Test case design and UAT coordination</li>
+          <li>Automated document builds (Node.js, Python, OOXML)</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Technical &amp; analytical</h3>
+        <ul>
+          <li>Linux administration, Proxmox virtualisation</li>
+          <li>Networking, remote access, self-hosted infrastructure</li>
+          <li>Excel modelling, SPSS, applied statistics</li>
+          <li>Log analysis and web application hardening</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="contact">
+  <div class="wrap">
+    <div class="sec-head rise">
+      <p class="eyebrow">Contact</p>
+      <h2>Have a system that needs shipping?</h2>
+      <p class="lead">Tell me what the operation looks like today and where it breaks.
+        I reply to everything.</p>
+    </div>
+    <div class="contact rise">
+      <a class="mailto" href="mailto:zawadikayoka4@gmail.com">zawadikayoka4@gmail.com</a>
+      <div class="links">
+        <a href="https://www.linkedin.com/in/zawadi-kayoka-811090106/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="tel:+260971938765">+260 97 193 8765</a>
+        <span style="color:var(--muted)">Lusaka, Zambia · CAT (UTC+2)</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <div style="display:flex;flex-direction:column;gap:10px;align-items:flex-start;">
+      <span>© <span id="yr">2026</span> Zawadi Kayoka</span>
+      <span>Payments · KYC · Delivery</span>
+      <a href="https://websitelaunches.com/site/zawadikayoka.online" target="_blank" rel="noopener">
+        <img
+          src="https://websitelaunches.com/badge/zawadikayoka.online.svg?theme=dark"
+          alt="Established online - Public launch record"
+          width="255"
+          height="55"
+        >
+      </a>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+var items = document.querySelectorAll('.rise');
+if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+  items.forEach(function(el){ io.observe(el); });
+  // hero animates immediately on load
+  requestAnimationFrame(function(){
+    document.querySelectorAll('.hero .rise').forEach(function(el){ el.classList.add('in'); });
+  });
+} else {
+  items.forEach(function(el){ el.classList.add('in'); });
+}
+</script>
+</body>
+</html>
